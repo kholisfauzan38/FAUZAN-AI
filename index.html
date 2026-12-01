@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b1a" />
+  <meta name="description" content="Kholis AI — asisten AI untuk belajar, menulis, menerjemahkan, dan coding." />
+  <title>Kholis AI — Your AI Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Kholis AI beranda">
+        <span class="brand-mark">K<span>✦</span></span>
+        <span class="brand-name">kholis<span>ai</span><small>YOUR SMART COMPANION</small></span>
+      </a>
+
+      <button class="new-chat" id="new-chat"><span>＋</span> Percakapan baru</button>
+
+      <p class="nav-label">MENU UTAMA</p>
+      <nav class="nav-list" aria-label="Menu fitur">
+        <button class="nav-item active" data-mode="chat"><span class="nav-icon">◈</span> Chat AI</button>
+        <button class="nav-item" data-mode="study"><span class="nav-icon">▤</span> Belajar</button>
+        <button class="nav-item" data-mode="summary"><span class="nav-icon">≡</span> Ringkas teks</button>
+        <button class="nav-item" data-mode="translate"><span class="nav-icon">文</span> Terjemahan</button>
+        <button class="nav-item" data-mode="coding"><span class="nav-icon">⌘</span> Coding</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="model-card">
+          <span class="status-dot"></span>
+          <div><strong>Gemini Flash-Lite</strong><small>Model AI aktif</small></div>
+        </div>
+        <button class="settings-link" id="open-settings"><span>⚙</span> Pengaturan API</button>
+        <div class="sidebar-foot">Kholis AI <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Buka menu">☰</button>
+        <div class="topbar-title"><span class="live-dot"></span> AI ASSISTANT <span class="topbar-divider">/</span> <span id="current-mode">CHAT AI</span></div>
+        <button class="api-pill" id="top-settings"><span class="key-icon">⌑</span> API Key <span class="pill-dot" id="key-indicator"></span></button>
+      </header>
+
+      <section class="workspace">
+        <div class="welcome" id="welcome">
+          <div class="eyebrow"><span class="sparkle">✦</span> TEMAN PINTAR DIGITALMU</div>
+          <h1>Halo, ada yang bisa<br /><span>aku bantu hari ini?</span></h1>
+          <p class="welcome-copy">Tanyakan apa saja, pelajari hal baru, atau selesaikan pekerjaanmu bersama Kholis AI.</p>
+          <div class="feature-grid">
+            <button class="feature-card" data-prompt="Jelaskan konsep dasar pemrograman dengan contoh sederhana." data-mode="study"><span class="feature-symbol mint">▤</span><strong>Belajar lebih mudah</strong><small>Pahami materi dengan penjelasan sederhana.</small><span class="card-arrow">↗</span></button>
+            <button class="feature-card" data-prompt="Bantu ringkas teks berikut menjadi poin-poin penting: " data-mode="summary"><span class="feature-symbol peach">≡</span><strong>Ringkas teks</strong><small>Ambil inti informasi lebih cepat.</small><span class="card-arrow">↗</span></button>
+            <button class="feature-card" data-prompt="Terjemahkan teks berikut ke bahasa Inggris: " data-mode="translate"><span class="feature-symbol blue">文</span><strong>Terjemahan</strong><small>Terjemahkan teks dengan natural.</small><span class="card-arrow">↗</span></button>
+            <button class="feature-card" data-prompt="Bantu saya memahami dan memperbaiki kode berikut: " data-mode="coding"><span class="feature-symbol violet">⌘</span><strong>Bantuan coding</strong><small>Belajar kode dan cari solusi error.</small><span class="card-arrow">↗</span></button>
+          </div>
+        </div>
+
+        <div class="chat-panel" id="chat-panel" hidden>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer-hint" id="composer-hint">✦ Tulis pertanyaanmu, Kholis AI siap membantu.</div>
+          <form class="composer" id="chat-form">
+            <textarea id="prompt-input" rows="1" placeholder="Ketik pesan untuk Kholis AI..." aria-label="Pesan untuk Kholis AI"></textarea>
+            <div class="composer-actions">
+              <span class="composer-model"><span class="status-dot"></span> Gemini 3.5 Flash-Lite</span>
+              <button class="send-button" id="send-button" type="submit" aria-label="Kirim pesan">➤</button>
+            </div>
+          </form>
+          <p class="disclaimer">Kholis AI dapat membuat kesalahan. Periksa kembali informasi penting.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <button class="modal-close" id="close-settings" aria-label="Tutup">×</button>
+      <div class="modal-icon">⌑</div>
+      <p class="eyebrow">PENGATURAN KONEKSI</p>
+      <h2 id="settings-title">Hubungkan API Key</h2>
+      <p class="modal-copy">Masukkan Gemini API Key milikmu agar Kholis AI dapat menjawab pertanyaan.</p>
+      <label for="api-key-input">Gemini API Key</label>
+      <div class="key-input-wrap"><input id="api-key-input" type="password" placeholder="Tempel API Key di sini" autocomplete="off" /><button id="toggle-key" type="button">Lihat</button></div>
+      <p class="key-help">Belum punya API Key? <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Buat di Google AI Studio ↗</a></p>
+      <div class="security-note"><span>ⓘ</span><p>Key disimpan di browser perangkatmu (localStorage) dan dikirim langsung ke Google. Jangan gunakan key pribadi di komputer umum atau membagikannya kepada orang lain.</p></div>
+      <div class="modal-actions"><button class="remove-key" id="remove-key" type="button">Hapus Key</button><button class="save-key" id="save-key" type="button">Simpan API Key</button></div>
+      <p class="modal-status" id="modal-status" role="status"></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
